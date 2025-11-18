@@ -1,0 +1,24 @@
+name: "DoT TCP/853 (TLS)"
+description: "TLS ClientHello with SNI=dns.google and ALPN=dot on TCP 853"
+protocol: "tcp"
+port: 853
+timeout: 3.0
+enabled: true
+
+packet:
+  type: "raw"
+  encoding: "hex"
+  payload: "16030100910100008d0303e66c099961fa0b32085e2cc60c8d9fad9f7451d67aeeb27f9feb6fa87adbf8796000ec02bc02fc02cc030cca9cca8130113021303009c009d002f00350100004e0000000f000d00000a646e732e676f6f676c6500100006000403646f74000a000c000a001700180019001d001e000b00020100000d000e000c040105010601040305030603002b00050403040303"
+
+response:
+  classification:
+    - "tls_server_hello"
+    - "tcp_response"
+    - "icmp_response"
+
+tags:
+  - "dot"
+  - "dns"
+  - "tls"
+  - "tcp"
+

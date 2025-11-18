@@ -1,0 +1,28 @@
+name: "STUN UDP/3478"
+description: "Proper STUN Binding Request probe on UDP port 3478"
+protocol: "udp"
+port: 3478
+timeout: 1.0
+enabled: true
+
+packet:
+  type: "raw"
+  # 20-byte STUN header; last 12 bytes are placeholder zeros for TxID (randomized below)
+  payload: "000100002112A442000000000000000000000000"
+  encoding: "hex"
+  random_fields:
+    - name: "transaction_id"
+      offset: 8      # bytes: after type(2)+length(2)+cookie(4)
+      length: 12
+
+
+response:
+  classification:
+    - "udp_response"
+    - "icmp_response"
+    - "raw_response"
+
+tags:
+  - "stun"
+  - "nat"
+  - "udp"

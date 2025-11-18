@@ -1,0 +1,22 @@
+name: "Alt-HTTPS TCP/8443"
+description: "Alternative HTTPS probe on TCP port 8443"
+protocol: "tcp"
+port: 8443
+timeout: 1.0
+enabled: true
+
+packet:
+  type: "tcp_syn"
+  flags: "S"
+
+response:
+  classification:
+    - "tcp_syn_ack"
+    - "tcp_rst"
+    - "tcp_ack"
+    - "icmp_response"
+
+tags:
+  - "https"
+  - "alt-https"
+  - "tcp"

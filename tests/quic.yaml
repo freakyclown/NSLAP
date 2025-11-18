@@ -1,0 +1,29 @@
+name: "QUIC UDP/443"
+description: "Proper QUIC Initial packet probe on UDP port 443"
+protocol: "udp"
+port: 443
+timeout: 1.0
+enabled: true
+
+packet:
+  type: "raw"
+  # Long header, Initial type, PN length = 4 (low bits 0b11)
+  # Version: 0x0a0a0a0a (GREASE/unsupported)
+  # DCID len = 8, SCID len = 8
+  # Token length = 0
+  # Length = 4 (only PN)
+  # Packet Number = 0x00000000
+  payload: "C30A0A0A0A08A1A2A3A4A5A6A7A808B1B2B3B4B5B6B7B7000400000000"
+  encoding: "hex"
+
+
+response:
+  classification:
+    - "udp_response"
+    - "icmp_response"
+    - "raw_response"
+
+tags:
+  - "quic"
+  - "http3"
+  - "udp"

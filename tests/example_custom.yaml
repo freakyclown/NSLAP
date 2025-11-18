@@ -1,0 +1,25 @@
+name: "Example Custom Test"
+description: "Example of how to create a custom protocol test"
+protocol: "tcp"
+port: 8080
+timeout: 2.0
+enabled: false  # Disabled by default - enable to test
+profile: "custom"
+
+packet:
+  type: "tcp_syn"
+  flags: "S"
+
+response:
+  classification:
+    - "tcp_syn_ack"
+    - "tcp_rst"
+    - "tcp_ack"
+    - "icmp_response"
+
+tags:
+  - "example"
+  - "custom"
+  - "tcp"
+
+

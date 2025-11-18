@@ -1,0 +1,29 @@
+name: "MQTT TCP/1883"
+description: "Proper MQTT CONNECT packet probe on TCP port 1883"
+protocol: "tcp"
+port: 1883
+timeout: 2.0
+enabled: true
+profile: "iot"
+
+  # MQTT CONNECT packet:
+  # Fixed Header: 10 (CONNECT), Length: 12
+  # Variable Header: Protocol Name "MQTT", Level 4, Connect Flags 00, Keep Alive 60
+  # Payload: Client ID ""
+packet:
+  type: "raw"
+  payload: "101400044d5154540402003c000866632d70726f6265"
+  encoding: "hex"
+
+
+response:
+  classification:
+    - "tcp_response"
+    - "raw_response"
+    - "icmp_response"
+
+tags:
+  - "mqtt"
+  - "iot"
+  - "messaging"
+  - "tcp"

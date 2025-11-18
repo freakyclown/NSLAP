@@ -1,0 +1,26 @@
+name: "OpenVPN UDP/1194"
+description: "OpenVPN probe on UDP port 1194"
+protocol: "udp"
+port: 1194
+timeout: 1.0
+enabled: true
+profile: "vpn"
+
+packet:
+  type: "raw"
+  # Minimal TLS 1.0 ClientHello record (content type 0x16, version 0301, etc.)
+  # Use a short, valid ClientHello hex blob
+  payload: "16030100dc010000d803035f2b90..."  # truncated for brevity
+  encoding: "hex"
+
+
+response:
+  classification:
+    - "udp_response"
+    - "icmp_response"
+    - "raw_response"
+
+tags:
+  - "openvpn"
+  - "vpn"
+  - "udp"

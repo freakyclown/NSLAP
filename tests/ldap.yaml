@@ -1,0 +1,28 @@
+name: "LDAP TCP/389"
+description: "Proper LDAP Bind Request probe on TCP port 389"
+protocol: "tcp"
+port: 389
+timeout: 2.0
+enabled: true
+profile: "enterprise"
+
+packet:
+  type: "raw"
+  # LDAP Bind Request (ASN.1 BER encoded):
+  # LDAP Message with Bind Request
+  # Message ID: 1, Protocol Op: Bind Request (0x60)
+  # Version: 3, Name: "", Authentication: simple ("")
+  payload: "300c020101600702010304008000"
+  encoding: "hex"
+
+response:
+  classification:
+    - "tcp_response"
+    - "raw_response"
+    - "icmp_response"
+
+tags:
+  - "ldap"
+  - "directory"
+  - "enterprise"
+  - "tcp"
